@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Realtor Primrose — Property & Estate Agency Zimbabwe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root {
+  --sand:    #F5EFE6;
+  --sand2:   #EDE5D8;
+  --ivory:   #FDFBF8;
+  --white:   #FFFFFF;
+  --stone:   #C8B89A;
+  --stone2:  #A8977E;
+  --bark:    #6B5744;
+  --espresso:#2C1F14;
+  --ink:     #1A1410;
+  --body:    #5A4A3A;
+  --muted:   #9A8878;
+  --accent:  #B07D4F;
+  --accent2: #D4A574;
+  --green:   #25D366;
+  --radius:  4px;
+  --shadow:  0 2px 24px rgba(44,31,20,.07);
+  --shadow2: 0 8px 48px rgba(44,31,20,.12);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Outfit',sans-serif;background:var(--ivory);color:var(--body);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+::selection{background:var(--accent);color:#fff}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--stone);border-radius:10px}
+
+/* ── UTILS ── */
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.tag::before{content:'';width:24px;height:1.5px;background:var(--accent);display:block}
+.h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:500;line-height:1.15;color:var(--espresso)}
+.h2 i{font-style:italic;color:var(--accent)}
+.lead{font-size:1rem;line-height:1.8;color:var(--muted);font-weight:300;max-width:520px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:var(--radius);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:all .28s ease;cursor:pointer;border:none;font-family:'Outfit',sans-serif}
+.btn-dark{background:var(--espresso);color:#fff}
+.btn-dark:hover{background:var(--bark);transform:translateY(-2px);box-shadow:0 10px 28px rgba(44,31,20,.25)}
+.btn-outline{background:transparent;color:var(--espresso);border:1.5px solid var(--espresso)}
+.btn-outline:hover{background:var(--espresso);color:#fff}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:var(--bark);transform:translateY(-2px);box-shadow:0 10px 28px rgba(176,125,79,.3)}
+
+/* reveal */
+.r{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.r.up{opacity:0;transform:translateY(28px)}
+.r.left{opacity:0;transform:translateX(-28px)}
+.r.right{opacity:0;transform:translateX(28px)}
+.r.show{opacity:1!important;transform:none!important}
+.d1{transition-delay:.1s}.d2{transition-delay:.18s}.d3{transition-delay:.26s}.d4{transition-delay:.34s}.d5{transition-delay:.42s}
+
+/* ══════════════════════════════
+   NAV
+══════════════════════════════ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:900;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;transition:all .35s ease}
+#nav.solid{background:rgba(253,251,248,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(200,184,154,.2);height:64px;box-shadow:var(--shadow)}
+
+.nav-brand{display:flex;flex-direction:column}
+.nav-brand-name{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:600;color:var(--espresso);line-height:1}
+.nav-brand-sub{font-size:.6rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-top:3px}
+
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{font-size:.78rem;font-weight:500;letter-spacing:.06em;color:var(--espresso);transition:color .25s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1.5px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{padding:10px 22px;background:var(--espresso);color:#fff!important;border-radius:var(--radius)}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--accent)!important}
+
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{width:22px;height:1.5px;background:var(--espresso);display:block;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+.mob-menu{display:none;position:fixed;inset:0;top:64px;background:var(--ivory);z-index:899;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+.mob-menu.open{display:flex}
+.mob-menu a{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:500;color:var(--espresso);transition:color .25s}
+.mob-menu a:hover{color:var(--accent)}
+
+/* ══════════════════════════════
+   HERO  — split layout
+══════════════════════════════ */
+#hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  padding-top:72px;
+  overflow:hidden;
+  background:var(--ivory);
+  position:relative;
+}
+
+/* left panel */
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:6% 6% 6% 7%;
+  position:relative;z-index:2;
+}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:2rem;
+  opacity:0;animation:fadeUp .7s .2s forwards ease;
+}
+.hero-eyebrow span{width:28px;height:1.5px;background:var(--accent);display:block}
+
+.hero-h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,5vw,4.6rem);
+  font-weight:500;
+  line-height:1.08;
+  color:var(--espresso);
+  margin-bottom:1.6rem;
+  opacity:0;animation:fadeUp .7s .35s forwards ease;
+}
+.hero-h1 em{font-style:italic;color:var(--accent);display:block}
+
+.hero-desc{
+  font-size:1rem;line-height:1.8;color:var(--muted);font-weight:300;
+  max-width:430px;margin-bottom:2.4rem;
+  opacity:0;animation:fadeUp .7s .5s forwards ease;
+}
+
+.hero-actions{
+  display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;
+  opacity:0;animation:fadeUp .7s .62s forwards ease;
+}
+
+.hero-chips{
+  display:flex;gap:.8rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .7s .74s forwards ease;
+}
+.hero-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border:1px solid var(--sand2);border-radius:100px;
+  font-size:.72rem;font-weight:500;color:var(--bark);background:var(--white);
+}
+.hero-chip svg{width:13px;height:13px;color:var(--accent)}
+
+/* right panel — image collage */
+.hero-right{
+  position:relative;overflow:hidden;
+  opacity:0;animation:fadeIn .9s .4s forwards ease;
+}
+
+.hero-img-main{
+  width:100%;height:100%;object-fit:cover;
+  filter:saturate(.9);
+}
+
+.hero-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,var(--ivory) 0%,transparent 18%);
+}
+
+/* floating card */
+.hero-card{
+  position:absolute;bottom:2.5rem;left:-2rem;
+  background:var(--white);border-radius:12px;
+  padding:1.2rem 1.6rem;
+  box-shadow:var(--shadow2);
+  display:flex;align-items:center;gap:1rem;
+  width:260px;
+  animation:floatCard 3.5s ease-in-out infinite;
+}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.hero-card-icon{width:44px;height:44px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero-card-icon svg{width:20px;height:20px;color:var(--accent)}
+.hero-card-label{font-size:.62rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.hero-card-value{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:var(--espresso)}
+
+/* stat strip */
+.hero-stats{
+  position:absolute;top:2rem;right:1.5rem;
+  display:flex;flex-direction:column;gap:1rem;
+}
+.h-stat{
+  background:rgba(253,251,248,.92);backdrop-filter:blur(12px);
+  border-radius:10px;padding:.9rem 1.1rem;text-align:center;
+  border:1px solid rgba(200,184,154,.3);
+  min-width:90px;
+}
+.h-stat-num{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:600;color:var(--espresso);line-height:1}
+.h-stat-lbl{font-size:.58rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+
+/* scroll cue */
+.hero-scroll{
+  position:absolute;bottom:2rem;left:7%;
+  display:flex;align-items:center;gap:10px;
+  font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--stone2);
+  opacity:0;animation:fadeUp .7s 1.1s forwards ease;
+}
+.scroll-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ══════════════════════════════
+   LOGO BAND
+══════════════════════════════ */
+.logo-band{
+  background:var(--espresso);
+  padding:1.4rem 6%;
+  display:flex;align-items:center;gap:2rem;overflow:hidden;
+}
+.logo-band-inner{
+  display:flex;gap:3.5rem;align-items:center;
+  animation:marquee 18s linear infinite;
+  white-space:nowrap;
+}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.logo-band span{
+  font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.35);
+}
+.logo-band-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);flex-shrink:0}
+
+/* ══════════════════════════════
+   WHY CHOOSE — trust signals
+══════════════════════════════ */
+#why{padding:7rem 7%;background:var(--white)}
+.why-top{text-align:center;margin-bottom:4rem}
+.why-top .tag{justify-content:center;margin-bottom:1rem}
+.why-top .tag::before{display:none}
+.why-top .h2{margin-bottom:1rem}
+.why-top .lead{margin:0 auto}
+
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--sand2)}
+.why-card{
+  background:var(--white);padding:3rem 2.5rem;
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.why-card:hover{background:var(--sand)}
+.why-icon{
+  width:52px;height:52px;border-radius:12px;
+  background:var(--sand);display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.4rem;transition:background .3s;
+}
+.why-card:hover .why-icon{background:var(--accent)}
+.why-icon svg{width:22px;height:22px;color:var(--accent);transition:color .3s}
+.why-card:hover .why-icon svg{color:#fff}
+.why-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:500;color:var(--espresso);margin-bottom:.7rem}
+.why-body{font-size:.88rem;line-height:1.75;color:var(--muted);font-weight:300}
+
+.why-bottom{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--sand2);margin-top:2px;
+}
+.why-stat{background:var(--espresso);padding:2.5rem;text-align:center}
+.why-stat-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:500;color:var(--white);line-height:1;display:block}
+.why-stat-lbl{font-size:.65rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);display:block;margin-top:6px}
+
+/* ══════════════════════════════
+   SERVICES
+══════════════════════════════ */
+#services{padding:7rem 7%;background:var(--ivory)}
+.services-top{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:4rem}
+.services-top .lead{font-size:.95rem}
+
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.svc-card{
+  border:1px solid var(--sand2);border-radius:8px;
+  padding:2.2rem 2rem;background:var(--white);
+  position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+}
+.svc-card:hover{border-color:var(--accent);transform:translateY(-5px);box-shadow:var(--shadow2)}
+.svc-num{
+  font-family:'Playfair Display',serif;
+  font-size:3.5rem;font-weight:700;
+  color:var(--sand2);line-height:1;margin-bottom:.6rem;
+  transition:color .3s;
+}
+.svc-card:hover .svc-num{color:var(--sand)}
+.svc-title{font-size:1rem;font-weight:600;color:var(--espresso);margin-bottom:.6rem}
+.svc-body{font-size:.85rem;line-height:1.7;color:var(--muted);font-weight:300}
+.svc-line{height:2px;background:var(--accent);width:0;transition:width .4s ease;margin-top:1.4rem}
+.svc-card:hover .svc-line{width:36px}
+
+/* ══════════════════════════════
+   LISTINGS
+══════════════════════════════ */
+#listings{padding:7rem 7%;background:var(--sand)}
+.listings-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.listings-top a{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:6px;transition:gap .3s}
+.listings-top a:hover{gap:12px}
+
+.listings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.lcard{background:var(--white);border-radius:8px;overflow:hidden;transition:transform .35s,box-shadow .35s;position:relative}
+.lcard:hover{transform:translateY(-6px);box-shadow:var(--shadow2)}
+.lcard-img{height:210px;overflow:hidden;position:relative}
+.lcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;filter:saturate(.85)}
+.lcard:hover .lcard-img img{transform:scale(1.05);filter:saturate(1)}
+.lcard-badge{position:absolute;top:12px;left:12px;padding:4px 11px;border-radius:3px;font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--accent);color:#fff}
+.lcard-badge.let{background:var(--bark)}
+.lcard-body{padding:1.4rem 1.6rem 1.6rem}
+.lcard-price{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:600;color:var(--espresso)}
+.lcard-was{font-size:.8rem;color:var(--muted);text-decoration:line-through;margin-left:6px;font-family:'Outfit',sans-serif;font-weight:400}
+.lcard-title{font-size:.9rem;font-weight:500;color:var(--espresso);margin:.4rem 0 .25rem}
+.lcard-loc{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:4px;margin-bottom:1rem}
+.lcard-loc svg{width:11px;height:11px;flex-shrink:0;color:var(--accent)}
+.lcard-foot{padding-top:.9rem;border-top:1px solid var(--sand2);display:flex;justify-content:space-between;align-items:center}
+.lcard-type{font-size:.7rem;font-weight:500;color:var(--muted)}
+.lcard-cta{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:4px;transition:gap .25s}
+.lcard-cta:hover{gap:8px}
+
+/* ══════════════════════════════
+   HOW IT WORKS
+══════════════════════════════ */
+#how{padding:7rem 7%;background:var(--white)}
+.how-top{text-align:center;margin-bottom:4.5rem}
+.how-top .tag{justify-content:center;margin-bottom:1rem}
+.how-top .tag::before{display:none}
+.how-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  position:relative;gap:0;
+}
+.how-grid::before{
+  content:'';position:absolute;
+  top:36px;left:12%;right:12%;height:1px;
+  background:repeating-linear-gradient(to right,var(--accent) 0,var(--accent) 8px,transparent 8px,transparent 16px);
+  z-index:0;
+}
+.how-step{text-align:center;padding:0 1.5rem;position:relative;z-index:1}
+.how-circle{
+  width:72px;height:72px;border-radius:50%;
+  background:var(--sand);border:2px solid var(--sand2);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.5rem;
+  transition:background .3s,border-color .3s;
+}
+.how-step:hover .how-circle{background:var(--accent);border-color:var(--accent)}
+.how-circle svg{width:26px;height:26px;color:var(--bark);transition:color .3s}
+.how-step:hover .how-circle svg{color:#fff}
+.how-num{
+  position:absolute;top:-8px;right:calc(50% - 44px);
+  width:20px;height:20px;border-radius:50%;
+  background:var(--accent);color:#fff;
+  font-size:.6rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.how-title{font-size:1rem;font-weight:600;color:var(--espresso);margin-bottom:.6rem}
+.how-body{font-size:.83rem;line-height:1.72;color:var(--muted);font-weight:300}
+
+/* ══════════════════════════════
+   ABOUT
+══════════════════════════════ */
+#about{padding:7rem 7%;background:var(--ivory)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center}
+.about-imgs{position:relative}
+.about-main{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;filter:saturate(.88)}
+.about-small{
+  position:absolute;bottom:-2rem;right:-2.5rem;
+  width:52%;aspect-ratio:1;object-fit:cover;border-radius:8px;
+  border:5px solid var(--ivory);filter:saturate(.8);
+}
+.about-badge{
+  position:absolute;top:2rem;left:-2rem;
+  background:var(--espresso);color:#fff;
+  padding:1.2rem 1.5rem;border-radius:8px;
+  text-align:center;
+}
+.about-badge-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:600;line-height:1;color:var(--accent2)}
+.about-badge-lbl{font-size:.62rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:4px}
+.about-content{}
+.about-content .tag{margin-bottom:1rem}
+.about-content .h2{margin-bottom:1.2rem}
+.about-quote{
+  border-left:3px solid var(--accent);
+  padding:.8rem 1.4rem;
+  background:var(--sand);
+  border-radius:0 6px 6px 0;
+  margin:1.5rem 0;
+}
+.about-quote p{font-family:'Playfair Display',serif;font-size:1.1rem;font-style:italic;color:var(--bark);line-height:1.6}
+.about-body{font-size:.93rem;line-height:1.85;color:var(--muted);font-weight:300;margin-bottom:1rem}
+.about-pills{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0 2rem}
+.pill{padding:6px 14px;border:1px solid var(--sand2);border-radius:100px;font-size:.73rem;font-weight:500;color:var(--bark);background:var(--white)}
+
+/* ══════════════════════════════
+   AREAS
+══════════════════════════════ */
+#areas{padding:7rem 7%;background:var(--sand)}
+.areas-top{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:4rem;margin-bottom:3.5rem}
+.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.area-card{
+  background:var(--white);border-radius:8px;overflow:hidden;
+  position:relative;aspect-ratio:4/3;
+  transition:transform .35s,box-shadow .35s;
+}
+.area-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2)}
+.area-card img{width:100%;height:100%;object-fit:cover;filter:saturate(.7);transition:filter .4s,transform .5s}
+.area-card:hover img{filter:saturate(.95);transform:scale(1.04)}
+.area-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,20,16,.75) 0%,transparent 55%);
+}
+.area-body{position:absolute;bottom:0;left:0;right:0;padding:1.2rem 1.4rem}
+.area-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:500;color:#fff;display:block}
+.area-listings{font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin-top:2px}
+
+/* ══════════════════════════════
+   TESTIMONIALS
+══════════════════════════════ */
+#testimonials{padding:7rem 7%;background:var(--espresso);position:relative;overflow:hidden}
+#testimonials::before{
+  content:'\201C';
+  position:absolute;top:-3rem;left:4%;
+  font-family:'Playfair Display',serif;font-size:22rem;font-weight:700;
+  color:rgba(255,255,255,.03);line-height:1;pointer-events:none;
+}
+.testi-top{text-align:center;margin-bottom:4rem}
+.testi-top .tag{justify-content:center;color:var(--accent2);margin-bottom:1rem}
+.testi-top .tag::before{background:var(--accent2)}
+.testi-top .h2{color:#fff}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.tcard{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;padding:2.2rem 2rem;
+  transition:background .3s,border-color .3s;
+}
+.tcard:hover{background:rgba(255,255,255,.08);border-color:rgba(176,125,79,.3)}
+.tcard-stars{display:flex;gap:3px;margin-bottom:1.2rem}
+.tcard-stars span{color:var(--accent2);font-size:.9rem}
+.tcard-text{font-size:.92rem;line-height:1.8;color:rgba(255,255,255,.65);font-weight:300;font-style:italic;margin-bottom:1.5rem}
+.tcard-author{display:flex;align-items:center;gap:.8rem}
+.tcard-avatar{
+  width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;
+  background:var(--bark);display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:#fff;
+}
+.tcard-name{font-size:.85rem;font-weight:600;color:#fff}
+.tcard-role{font-size:.72rem;color:rgba(255,255,255,.35);margin-top:2px}
+
+/* ══════════════════════════════
+   FAQ
+══════════════════════════════ */
+#faq{padding:7rem 7%;background:var(--white)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.faq-left .h2{margin-bottom:1.2rem}
+.faq-left .lead{margin-bottom:2rem}
+.faq-list{display:flex;flex-direction:column;gap:.6rem}
+.faq-item{border:1px solid var(--sand2);border-radius:6px;overflow:hidden;background:var(--ivory)}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;
+  padding:1.2rem 1.4rem;background:none;border:none;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:.92rem;font-weight:600;
+  color:var(--espresso);text-align:left;gap:1rem;
+  transition:background .25s;
+}
+.faq-q:hover{background:var(--sand)}
+.faq-icon{width:20px;height:20px;flex-shrink:0;color:var(--accent);transition:transform .3s}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;
+  font-size:.87rem;line-height:1.78;color:var(--muted);font-weight:300;
+  transition:max-height .35s ease,padding .35s ease;
+  padding:0 1.4rem;
+}
+.faq-item.open .faq-a{max-height:200px;padding:0 1.4rem 1.2rem}
+
+/* ══════════════════════════════
+   CONTACT
+══════════════════════════════ */
+#contact{padding:7rem 7%;background:var(--sand)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;align-items:start}
+.contact-info .tag{margin-bottom:1rem}
+.contact-info .h2{margin-bottom:1rem}
+.contact-info .lead{margin-bottom:2rem}
+.cmethod{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.2rem;background:var(--white);border-radius:6px;
+  margin-bottom:.8rem;border:1px solid var(--sand2);
+  transition:border-color .25s,transform .25s;
+  text-decoration:none;color:var(--body);
+}
+.cmethod:hover{border-color:var(--accent);transform:translateX(4px)}
+.cmethod-icon{width:42px;height:42px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cmethod-icon svg{width:17px;height:17px;color:var(--accent)}
+.cmethod-label{font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block}
+.cmethod-val{font-size:.92rem;font-weight:600;color:var(--espresso)}
+.wa-cta{
+  display:inline-flex;align-items:center;gap:8px;margin-top:1.5rem;
+  padding:14px 26px;background:#25D366;color:#fff;border-radius:var(--radius);
+  font-size:.76rem;font-weight:700;letter-spacing:.08em;
+  transition:all .28s;
+}
+.wa-cta:hover{background:#1dba5a;transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,211,102,.28)}
+
+.cform{background:var(--white);border-radius:10px;padding:2.5rem;box-shadow:var(--shadow)}
+.cform-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:500;color:var(--espresso);margin-bottom:.4rem}
+.cform-sub{font-size:.82rem;color:var(--muted);margin-bottom:1.8rem;font-weight:300}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.ffield{display:flex;flex-direction:column;gap:5px;margin-bottom:.8rem}
+.ffield label{font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ffield input,.ffield textarea,.ffield select{
+  width:100%;padding:12px 14px;
+  border:1.5px solid var(--sand2);border-radius:var(--radius);
+  background:var(--ivory);font-family:'Outfit',sans-serif;
+  font-size:.88rem;color:var(--espresso);outline:none;
+  transition:border-color .25s,background .25s;appearance:none;
+}
+.ffield input:focus,.ffield textarea:focus,.ffield select:focus{border-color:var(--accent);background:var(--white)}
+.ffield textarea{height:100px;resize:none}
+.fsub{
+  width:100%;padding:14px;background:var(--espresso);color:#fff;
+  border:none;border-radius:var(--radius);
+  font-family:'Outfit',sans-serif;font-size:.75rem;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .28s;
+}
+.fsub:hover{background:var(--accent)}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer{background:var(--ink);padding:5rem 7% 2rem}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;padding-bottom:3.5rem;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:2rem}
+.foot-brand-name{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:600;color:#fff;display:block;margin-bottom:4px}
+.foot-brand-sub{font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:1rem}
+.foot-desc{font-size:.82rem;line-height:1.8;color:rgba(255,255,255,.3);max-width:220px;font-weight:300}
+.fcol-title{font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1.3rem}
+.fcol ul{display:flex;flex-direction:column;gap:.7rem}
+.fcol ul a{font-size:.82rem;color:rgba(255,255,255,.35);transition:color .25s}
+.fcol ul a:hover{color:var(--accent2)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.foot-copy{font-size:.73rem;color:rgba(255,255,255,.2)}
+.foot-live{display:flex;align-items:center;gap:7px;font-size:.68rem;color:rgba(255,255,255,.28)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#25D366;animation:blink 2s infinite}
+
+/* WhatsApp float */
+.wa-float{
+  position:fixed;bottom:1.8rem;right:1.8rem;
+  width:54px;height:54px;border-radius:50%;
+  background:#25D366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 20px rgba(37,211,102,.35);z-index:800;
+  animation:popIn .5s 1.4s both;
+  transition:transform .28s,box-shadow .28s;
+}
+@keyframes popIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 10px 28px rgba(37,211,102,.45)}
+.wa-float svg{width:27px;height:27px;fill:#fff}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media(max-width:1080px){
+  .about-grid,.faq-grid,.contact-grid{grid-template-columns:1fr}
+  .about-imgs{max-width:480px}
+  .about-small{right:0}
+  .areas-top{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .how-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .how-grid::before{display:none}
+}
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;min-height:auto;padding-top:64px}
+  .hero-right{height:50vw;min-height:320px}
+  .hero-left{padding:3rem 5%}
+  .hero-card{left:1rem}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .why-bottom{grid-template-columns:1fr 1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .areas-grid{grid-template-columns:1fr 1fr}
+  .services-top{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .why-grid,.svc-grid,.areas-grid,.how-grid{grid-template-columns:1fr}
+  .why-bottom{grid-template-columns:1fr 1fr}
+  .hero-stats{display:none}
+  .listings-grid{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;text-align:center}
+  .listings-top{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <a href="#" class="nav-brand">
+    <span class="nav-brand-name">Realtor Primrose</span>
+    <span class="nav-brand-sub">Property & Estate Agency</span>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#listings">Listings</a>
+    <a href="#about">About</a>
+    <a href="#areas">Areas</a>
+    <a href="#contact" class="nav-cta">Enquire</a>
+  </div>
+  <button class="hamburger" id="ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="#services" onclick="cm()">Services</a>
+  <a href="#listings" onclick="cm()">Listings</a>
+  <a href="#about" onclick="cm()">About</a>
+  <a href="#areas" onclick="cm()">Areas</a>
+  <a href="#faq" onclick="cm()">FAQ</a>
+  <a href="#contact" onclick="cm()">Contact</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <!-- Left -->
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span></span> Zimbabwe's Trusted Realtor</div>
+    <h1 class="hero-h1">
+      Your Dream Property
+      <em>Starts Here.</em>
+    </h1>
+    <p class="hero-desc">
+      Expert property sales, valuations, management, auctioneering, and project management — available 24 hours, 7 days a week across Zimbabwe.
+    </p>
+    <div class="hero-actions">
+      <a href="#listings" class="btn btn-dark">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        Browse Properties
+      </a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-chips">
+      <span class="hero-chip">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+        Harare Based
+      </span>
+      <span class="hero-chip">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Open 24/7
+      </span>
+      <span class="hero-chip">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        8+ Active Listings
+      </span>
+    </div>
+  </div>
+
+  <!-- Right -->
+  <div class="hero-right">
+    <img class="hero-img-main" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200&q=80" alt="Luxury property">
+    <div class="hero-img-overlay"></div>
+
+    <!-- Floating card -->
+    <div class="hero-card">
+      <div class="hero-card-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      </div>
+      <div>
+        <div class="hero-card-label">Latest Listing</div>
+        <div class="hero-card-value">From US$35,000</div>
+      </div>
+    </div>
+
+    <!-- Stat pills -->
+    <div class="hero-stats">
+      <div class="h-stat">
+        <div class="h-stat-num">8+</div>
+        <div class="h-stat-lbl">Listings</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num">24/7</div>
+        <div class="h-stat-lbl">Available</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num">5</div>
+        <div class="h-stat-lbl">Services</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span class="scroll-dot"></span>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ══ LOGO BAND ══ -->
+<div class="logo-band">
+  <div class="logo-band-inner" id="band">
+    <span>Property Sales</span><span class="logo-band-dot"></span>
+    <span>Valuations</span><span class="logo-band-dot"></span>
+    <span>Management</span><span class="logo-band-dot"></span>
+    <span>Auctioneering</span><span class="logo-band-dot"></span>
+    <span>Development</span><span class="logo-band-dot"></span>
+    <span>Project Management</span><span class="logo-band-dot"></span>
+    <span>Open 24 Hours</span><span class="logo-band-dot"></span>
+    <span>Zimbabwe Realtors</span><span class="logo-band-dot"></span>
+    <!-- duplicate for seamless loop -->
+    <span>Property Sales</span><span class="logo-band-dot"></span>
+    <span>Valuations</span><span class="logo-band-dot"></span>
+    <span>Management</span><span class="logo-band-dot"></span>
+    <span>Auctioneering</span><span class="logo-band-dot"></span>
+    <span>Development</span><span class="logo-band-dot"></span>
+    <span>Project Management</span><span class="logo-band-dot"></span>
+    <span>Open 24 Hours</span><span class="logo-band-dot"></span>
+    <span>Zimbabwe Realtors</span><span class="logo-band-dot"></span>
+  </div>
+</div>
+
+<!-- ══ WHY CHOOSE ══ -->
+<section id="why">
+  <div class="why-top r">
+    <div class="tag">Why Primrose</div>
+    <h2 class="h2">Trusted. Professional. <i>Results-Driven.</i></h2>
+    <p class="lead">Choosing the right realtor changes everything. Here's why clients across Zimbabwe trust Realtor Primrose.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card r d1">
+      <div class="why-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="why-title">Available 24 Hours</div>
+      <p class="why-body">Day or night, weekday or weekend — Primrose is always reachable. Real estate doesn't work 9 to 5, and neither does she.</p>
+    </div>
+    <div class="why-card r d2">
+      <div class="why-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div class="why-title">Deep Local Knowledge</div>
+      <p class="why-body">From Zengeza to Marlborough, Mabelreign to Tynwald — Primrose knows every neighbourhood, its value, and its potential.</p>
+    </div>
+    <div class="why-card r d3">
+      <div class="why-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      </div>
+      <div class="why-title">Transparent Dealings</div>
+      <p class="why-body">No hidden fees, no surprises. Every transaction is handled with full transparency and professionalism from start to finish.</p>
+    </div>
+    <div class="why-card r">
+      <div class="why-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      </div>
+      <div class="why-title">Best Market Prices</div>
+      <p class="why-body">Accurate valuations and sharp negotiation skills ensure buyers get value and sellers get the best possible price for their property.</p>
+    </div>
+    <div class="why-card r d1">
+      <div class="why-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="why-title">Client-First Approach</div>
+      <p class="why-body">Every client's needs are unique. Primrose takes time to understand your goals and tailors every interaction to serve you best.</p>
+    </div>
+    <div class="why-card r d2">
+      <div class="why-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div class="why-title">Full Service Range</div>
+      <p class="why-body">Sales, management, valuations, development, auctioneering and project management — everything under one trusted roof.</p>
+    </div>
+  </div>
+  <div class="why-bottom">
+    <div class="why-stat r"><span class="why-stat-num">8+</span><span class="why-stat-lbl">Active Listings</span></div>
+    <div class="why-stat r d1"><span class="why-stat-num">24/7</span><span class="why-stat-lbl">Always Open</span></div>
+    <div class="why-stat r d2"><span class="why-stat-num">$35K</span><span class="why-stat-lbl">Entry Price</span></div>
+    <div class="why-stat r d3"><span class="why-stat-num">6</span><span class="why-stat-lbl">Services Offered</span></div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="services-top">
+    <div>
+      <div class="tag r">What We Offer</div>
+      <h2 class="h2 r">Complete Property <i>Services</i></h2>
+    </div>
+    <p class="lead r">From first enquiry to final handshake — every step of your property journey handled by one trusted expert.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card r">
+      <div class="svc-num">01</div>
+      <div class="svc-title">Property Sales</div>
+      <p class="svc-body">Connecting buyers and sellers with precision. We negotiate the best outcomes for residential homes, commercial stands, and investment properties across Zimbabwe.</p>
+      <div class="svc-line"></div>
+    </div>
+    <div class="svc-card r d1">
+      <div class="svc-num">02</div>
+      <div class="svc-title">Property Management</div>
+      <p class="svc-body">Comprehensive management services that protect and grow the value of your investment — tenant relations, maintenance, and everything in between.</p>
+      <div class="svc-line"></div>
+    </div>
+    <div class="svc-card r d2">
+      <div class="svc-num">03</div>
+      <div class="svc-title">Valuations</div>
+      <p class="svc-body">Professional, accurate property valuations backed by deep market knowledge. Know the true value of your asset before you buy, sell, or invest.</p>
+      <div class="svc-line"></div>
+    </div>
+    <div class="svc-card r d3">
+      <div class="svc-num">04</div>
+      <div class="svc-title">Auctioneering</div>
+      <p class="svc-body">Certified auctioneering services that maximise competitive interest and ensure transparent, efficient property transactions at the best market price.</p>
+      <div class="svc-line"></div>
+    </div>
+    <div class="svc-card r d4">
+      <div class="svc-num">05</div>
+      <div class="svc-title">Development</div>
+      <p class="svc-body">Strategic property development guidance from site selection through to project completion — turning your vision into a valuable real estate asset.</p>
+      <div class="svc-line"></div>
+    </div>
+    <div class="svc-card r d5">
+      <div class="svc-num">06</div>
+      <div class="svc-title">Project Management</div>
+      <p class="svc-body">Professional oversight of property projects from inception to handover. Timelines respected, budgets maintained, quality delivered every time.</p>
+      <div class="svc-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LISTINGS ══ -->
+<section id="listings">
+  <div class="listings-top">
+    <div>
+      <div class="tag r">Current Catalogue</div>
+      <h2 class="h2 r">Featured <i>Properties</i></h2>
+    </div>
+    <a href="#contact" class="r">
+      Enquire on any listing
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="listings-grid">
+
+    <div class="lcard r">
+      <div class="lcard-img">
+        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=75" alt="Zengeza House">
+        <span class="lcard-badge">For Sale</span>
+      </div>
+      <div class="lcard-body">
+        <div class="lcard-price">US$43,000</div>
+        <div class="lcard-title">House for Sale in Zengeza</div>
+        <div class="lcard-loc"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Zengeza 4, Harare</div>
+        <div class="lcard-foot">
+          <span class="lcard-type">Residential · Asking Price</span>
+          <a href="#contact" class="lcard-cta">Enquire <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lcard r d1">
+      <div class="lcard-img">
+        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=75" alt="Ashdown Park House">
+        <span class="lcard-badge">For Sale</span>
+      </div>
+      <div class="lcard-body">
+        <div class="lcard-price">US$150,000</div>
+        <div class="lcard-title">4-Bed Family Home in Ashdown Park</div>
+        <div class="lcard-loc"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Ashdown Park, Harare</div>
+        <div class="lcard-foot">
+          <span class="lcard-type">4 Bedrooms · Family Home</span>
+          <a href="#contact" class="lcard-cta">Enquire <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lcard r d2">
+      <div class="lcard-img">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=75" alt="Sandton Stand">
+        <span class="lcard-badge">For Sale</span>
+      </div>
+      <div class="lcard-body">
+        <div class="lcard-price">US$35,000</div>
+        <div class="lcard-title">Stand for Sale in Sandton</div>
+        <div class="lcard-loc"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Sandton Phase 1, Harare</div>
+        <div class="lcard-foot">
+          <span class="lcard-type">Vacant Stand</span>
+          <a href="#contact" class="lcard-cta">Enquire <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lcard r">
+      <div class="lcard-img">
+        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=75" alt="Goodhope House">
+        <span class="lcard-badge">For Sale</span>
+      </div>
+      <div class="lcard-body">
+        <div class="lcard-price">US$160,000</div>
+        <div class="lcard-title">House for Sale in Goodhope</div>
+        <div class="lcard-loc"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Westgate Area, Harare</div>
+        <div class="lcard-foot">
+          <span class="lcard-type">Great Property · West Harare</span>
+          <a href="#contact" class="lcard-cta">Enquire <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lcard r d1">
+      <div class="lcard-img">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=75" alt="Tynwald Stand">
+        <span class="lcard-badge">For Sale</span>
+      </div>
+      <div class="lcard-body">
+        <div class="lcard-price">US$55,000</div>
+        <div class="lcard-title">Stand For Sale In Tynwald North</div>
+        <div class="lcard-loc"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Stortford St, Tynwald</div>
+        <div class="lcard-foot">
+          <span class="lcard-type">Vacant Stand</span>
+          <a href="#contact" class="lcard-cta">Enquire <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lcard r d2">
+      <div class="lcard-img">
+        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=75" alt="Marlborough House">
+        <span class="lcard-badge">For Sale</span>
+      </div>
+      <div class="lcard-body">
+        <div class="lcard-price">US$280,000</div>
+        <div class="lcard-title">House for Sale in Marlborough</div>
+        <div class="lcard-loc"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Old Malborough Close, Harare</div>
+        <div class="lcard-foot">
+          <span class="lcard-type">Premium Home</span>
+          <a href="#contact" class="lcard-cta">Enquire <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lcard r">
+      <div class="lcard-img">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75" alt="Mabelreign House">
+        <span class="lcard-badge">For Sale</span>
+      </div>
+      <div class="lcard-body">
+        <div class="lcard-price">US$170,000</div>
+        <div class="lcard-title">House for Sale in Mabelreign</div>
+        <div class="lcard-loc"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Cotswolds, Mabelreign, Harare</div>
+        <div class="lcard-foot">
+          <span class="lcard-type">Residential</span>
+          <a href="#contact" class="lcard-cta">Enquire <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lcard r d1">
+      <div class="lcard-img">
+        <img src="https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=600&q=75" alt="Westgate Rental">
+        <span class="lcard-badge let">To Let</span>
+      </div>
+      <div class="lcard-body">
+        <div class="lcard-price">US$1,400<span style="font-size:.85rem;font-weight:300;color:var(--muted)">/mo</span> <span class="lcard-was">US$1,600</span></div>
+        <div class="lcard-title">Westgate Full House — To Let</div>
+        <div class="lcard-loc"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Westgate, Harare</div>
+        <div class="lcard-foot">
+          <span class="lcard-type">Full House Rental</span>
+          <a href="#contact" class="lcard-cta">Enquire <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section id="how">
+  <div class="how-top r">
+    <div class="tag" style="justify-content:center">How It Works</div>
+    <h2 class="h2" style="margin-top:.8rem">Your Property Journey <i>Made Simple</i></h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-step r d1">
+      <div class="how-circle">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.07 9.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+        <span class="how-num">1</span>
+      </div>
+      <div class="how-title">Reach Out</div>
+      <p class="how-body">Call, WhatsApp, or fill out the enquiry form. Primrose responds promptly — 24 hours, 7 days a week, no waiting.</p>
+    </div>
+    <div class="how-step r d2">
+      <div class="how-circle">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        <span class="how-num">2</span>
+      </div>
+      <div class="how-title">Consultation</div>
+      <p class="how-body">Discuss your needs, budget, and goals. Primrose listens carefully and matches you with the right properties or services.</p>
+    </div>
+    <div class="how-step r d3">
+      <div class="how-circle">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        <span class="how-num">3</span>
+      </div>
+      <div class="how-title">View Properties</div>
+      <p class="how-body">Tour your shortlisted properties with Primrose as your guide — getting honest, expert insight every step of the way.</p>
+    </div>
+    <div class="how-step r d4">
+      <div class="how-circle">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        <span class="how-num">4</span>
+      </div>
+      <div class="how-title">Close the Deal</div>
+      <p class="how-body">Primrose handles negotiation and paperwork professionally, ensuring a smooth, transparent transaction from offer to completion.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-imgs r left">
+      <img class="about-main" src="prim.png" alt="Realtor Primrose">
+      <img class="about-small" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&q=75" alt="Property keys handover">
+      <div class="about-badge">
+        <div class="about-badge-num">24/7</div>
+        <div class="about-badge-lbl">Always Open</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="tag r">About Primrose</div>
+      <h2 class="h2 r">Zimbabwe's <i>Dedicated</i> Property Expert</h2>
+      <div class="about-quote r">
+        <p>"Every property has a story — let me help you find the one that's right for you."</p>
+      </div>
+      <p class="about-body r">Realtor Primrose is a dedicated property and estate agent based in Harare, Zimbabwe — offering a complete range of real estate services with a personal, professional touch. Available around the clock, every day of the week.</p>
+      <p class="about-body r">Whether you're a first-time buyer, a seasoned investor, or a landlord seeking management support, Primrose brings deep market expertise and genuine care to every transaction.</p>
+      <div class="about-pills r">
+        <span class="pill">Property Sales</span>
+        <span class="pill">Management</span>
+        <span class="pill">Valuations</span>
+        <span class="pill">Auctioneering</span>
+        <span class="pill">Development</span>
+        <span class="pill">Project Management</span>
+      </div>
+      <a href="#contact" class="btn btn-dark r">Work With Primrose</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AREAS ══ -->
+<section id="areas">
+  <div class="areas-top">
+    <div>
+      <div class="tag r">Coverage</div>
+      <h2 class="h2 r">Areas We <i>Serve</i></h2>
+    </div>
+    <p class="lead r">Active listings and local expertise spanning Harare's most sought-after residential and investment neighbourhoods.</p>
+  </div>
+  <div class="areas-grid">
+    <div class="area-card r">
+      <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=70" alt="Zengeza">
+      <div class="area-overlay"></div>
+      <div class="area-body">
+        <span class="area-name">Zengeza</span>
+        <span class="area-listings">1 Active Listing</span>
+      </div>
+    </div>
+    <div class="area-card r d1">
+      <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=70" alt="Ashdown Park">
+      <div class="area-overlay"></div>
+      <div class="area-body">
+        <span class="area-name">Ashdown Park</span>
+        <span class="area-listings">1 Active Listing</span>
+      </div>
+    </div>
+    <div class="area-card r d2">
+      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=70" alt="Sandton">
+      <div class="area-overlay"></div>
+      <div class="area-body">
+        <span class="area-name">Sandton</span>
+        <span class="area-listings">1 Active Listing</span>
+      </div>
+    </div>
+    <div class="area-card r">
+      <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=70" alt="Marlborough">
+      <div class="area-overlay"></div>
+      <div class="area-body">
+        <span class="area-name">Marlborough</span>
+        <span class="area-listings">1 Active Listing</span>
+      </div>
+    </div>
+    <div class="area-card r d1">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=70" alt="Mabelreign">
+      <div class="area-overlay"></div>
+      <div class="area-body">
+        <span class="area-name">Mabelreign</span>
+        <span class="area-listings">1 Active Listing</span>
+      </div>
+    </div>
+    <div class="area-card r d2">
+      <img src="https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=600&q=70" alt="Westgate & Tynwald">
+      <div class="area-overlay"></div>
+      <div class="area-body">
+        <span class="area-name">Westgate & Tynwald</span>
+        <span class="area-listings">2 Active Listings</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimonials">
+  <div class="testi-top">
+    <div class="tag">Client Stories</div>
+    <h2 class="h2 r">What Our <i style="color:var(--accent2)">Clients</i> Say</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="tcard r">
+      <div class="tcard-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="tcard-text">"Primrose found us our family home in Ashdown Park within two weeks. She was professional, patient, and incredibly knowledgeable about the area. Highly recommended."</p>
+      <div class="tcard-author">
+        <div class="tcard-avatar" style="background:var(--bark)">T</div>
+        <div>
+          <div class="tcard-name">Tatenda M.</div>
+          <div class="tcard-role">Home Buyer · Ashdown Park</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard r d1">
+      <div class="tcard-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="tcard-text">"We listed our Marlborough property and had serious buyers within days. Primrose's valuation was spot on and the negotiation was handled flawlessly."</p>
+      <div class="tcard-author">
+        <div class="tcard-avatar" style="background:#4A6741">R</div>
+        <div>
+          <div class="tcard-name">Rumbidzai C.</div>
+          <div class="tcard-role">Property Seller · Marlborough</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard r d2">
+      <div class="tcard-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="tcard-text">"I was looking for a stand to invest in and Primrose guided me through everything — from selecting the right location to all the paperwork. Seamless experience."</p>
+      <div class="tcard-author">
+        <div class="tcard-avatar" style="background:#4A5568">F</div>
+        <div>
+          <div class="tcard-name">Farai N.</div>
+          <div class="tcard-role">Land Investor · Sandton</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section id="faq">
+  <div class="faq-grid">
+    <div class="faq-left">
+      <div class="tag r">FAQ</div>
+      <h2 class="h2 r">Frequently Asked <i>Questions</i></h2>
+      <p class="lead r">Can't find your answer here? Contact Primrose directly — she's available 24 hours a day.</p>
+      <a href="#contact" class="btn btn-dark r" style="margin-top:2rem">Ask Primrose Directly</a>
+    </div>
+    <div class="faq-list r">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What areas does Realtor Primrose cover?
+          <svg class="faq-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">Primrose actively covers Harare and surrounding areas including Zengeza, Ashdown Park, Sandton, Goodhope, Tynwald, Marlborough, Mabelreign, Westgate, and beyond. Contact us about your specific location.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How do I book a property viewing?
+          <svg class="faq-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">Simply WhatsApp or call +263 77 939 0379, or fill in the contact form below. Primrose is available 24 hours and will arrange a viewing at your earliest convenience.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do you offer property valuations?
+          <svg class="faq-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">Yes. Professional property valuations are one of our core services. Whether you're looking to buy, sell, or refinance, we provide accurate, market-based valuations backed by deep local knowledge.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What is the buying process like in Zimbabwe?
+          <svg class="faq-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">The process typically involves viewing properties, making an offer, conducting due diligence, signing a sale agreement, and transferring the title deed. Primrose guides you through every step with full transparency.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can you help with rental properties too?
+          <svg class="faq-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">Absolutely. We have rental listings available (like our Westgate Full House at US$1,400/month) and also offer full property management services for landlords looking to rent out their properties.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Are you really available 24 hours?
+          <svg class="faq-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">Yes. Realtor Primrose operates 24 hours a day, 7 days a week. Real estate decisions don't follow office hours, and neither does our service. WhatsApp is often the fastest way to reach us.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="tag r">Get in Touch</div>
+      <h2 class="h2 r">Let's Find Your <i>Next Property</i></h2>
+      <p class="lead r">Reach out via any channel below. Primrose is available 24/7 and typically responds within minutes on WhatsApp.</p>
+      <a class="cmethod r" href="tel:+263779390379">
+        <div class="cmethod-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.07 9.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg></div>
+        <div><span class="cmethod-label">Phone</span><span class="cmethod-val">+263 77 939 0379</span></div>
+      </a>
+      <a class="cmethod r" href="https://wa.me/263779390379" target="_blank">
+        <div class="cmethod-icon"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+        <div><span class="cmethod-label">WhatsApp</span><span class="cmethod-val">+263 77 939 0379</span></div>
+      </a>
+      <div class="cmethod r" style="cursor:default">
+        <div class="cmethod-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div><span class="cmethod-label">Hours</span><span class="cmethod-val">Open 24 Hours · 7 Days a Week</span></div>
+      </div>
+      <a href="https://wa.me/263779390379?text=Hello%20Realtor%20Primrose%2C%20I%20would%20like%20to%20enquire%20about%20a%20property." target="_blank" class="wa-cta r">
+        <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+
+    <div class="cform r">
+      <div class="cform-title">Send an Enquiry</div>
+      <p class="cform-sub">Fill in your details and Primrose will respond promptly.</p>
+      <div class="frow">
+        <div class="ffield"><label>First Name</label><input type="text" placeholder="Your first name"></div>
+        <div class="ffield"><label>Last Name</label><input type="text" placeholder="Your last name"></div>
+      </div>
+      <div class="ffield"><label>Phone / WhatsApp</label><input type="tel" placeholder="+263 ..."></div>
+      <div class="ffield">
+        <label>Interested In</label>
+        <select>
+          <option value="">Select a property or service</option>
+          <option>House in Zengeza — US$43,000</option>
+          <option>4-Bed House in Ashdown Park — US$150,000</option>
+          <option>Stand in Sandton — US$35,000</option>
+          <option>House in Goodhope — US$160,000</option>
+          <option>Stand in Tynwald North — US$55,000</option>
+          <option>House in Marlborough — US$280,000</option>
+          <option>House in Mabelreign — US$170,000</option>
+          <option>Westgate Full House To Let — US$1,400/mo</option>
+          <option>Valuation Service</option>
+          <option>Property Management</option>
+          <option>Auctioneering</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="ffield"><label>Message</label><textarea placeholder="Tell Primrose what you're looking for..."></textarea></div>
+      <button class="fsub" onclick="sendForm(this)">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <span class="foot-brand-name">Realtor Primrose</span>
+      <span class="foot-brand-sub">Property & Estate Agency · Zimbabwe</span>
+      <p class="foot-desc">Professional property sales, management, valuations, development, auctioneering and project management. Available 24 hours, 7 days a week.</p>
+    </div>
+    <div class="fcol">
+      <div class="fcol-title">Services</div>
+      <ul>
+        <li><a href="#services">Property Sales</a></li>
+        <li><a href="#services">Management</a></li>
+        <li><a href="#services">Valuations</a></li>
+        <li><a href="#services">Auctioneering</a></li>
+        <li><a href="#services">Development</a></li>
+        <li><a href="#services">Project Mgmt</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <div class="fcol-title">Listings</div>
+      <ul>
+        <li><a href="#listings">Zengeza $43K</a></li>
+        <li><a href="#listings">Ashdown $150K</a></li>
+        <li><a href="#listings">Sandton $35K</a></li>
+        <li><a href="#listings">Mabelreign $170K</a></li>
+        <li><a href="#listings">Marlborough $280K</a></li>
+        <li><a href="#listings">Westgate To Let</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <div class="fcol-title">Contact</div>
+      <ul>
+        <li><a href="tel:+263779390379">+263 77 939 0379</a></li>
+        <li><a href="https://wa.me/263779390379" target="_blank">WhatsApp Us</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Send Enquiry</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p class="foot-copy">© 2026 Realtor Primrose. All rights reserved. Property & Estate Agent, Zimbabwe.</p>
+    <div class="foot-live"><span class="live-dot"></span> Open Now · 24 Hours · 7 Days</div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/263779390379?text=Hello%20Primrose%2C%20I%20am%20interested%20in%20a%20property." target="_blank" class="wa-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+/* Nav scroll */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 50));
+
+/* Hamburger */
+const ham = document.getElementById('ham');
+const mob = document.getElementById('mobMenu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+  document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+});
+function cm(){ ham.classList.remove('open'); mob.classList.remove('open'); document.body.style.overflow=''; }
+
+/* Scroll reveal */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.r').forEach(el => obs.observe(el));
+
+/* FAQ */
+function toggleFaq(btn){
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+/* Form */
+function sendForm(btn){
+  btn.textContent = 'Sending...';
+  btn.style.background = 'var(--accent)';
+  setTimeout(() => {
+    btn.textContent = '✓ Enquiry Sent!';
+    btn.style.background = '#2a8c4a';
+    setTimeout(() => { btn.textContent = 'Send Enquiry →'; btn.style.background = ''; }, 3000);
+  }, 1200);
+}
+</script>
+</body>
+</html>
